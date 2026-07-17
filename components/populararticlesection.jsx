@@ -45,7 +45,7 @@ export default function PopularArticleSection({ title = "Most Read", posts = [] 
     <section className="w-full bg-gray-950 px-5 lg:px-12 py-12 text-white">
       {/* Header */}
       <div className="relative text-center mb-8">
-        <span className="block text-[48px] sm:text-[64px] font-extrabold text-white/5 leading-none select-none pointer-events-none">
+        <span className="block text-[48px] sm:text-[64px] font-extrabold text-white/10 leading-none select-none pointer-events-none">
           POPULAR
         </span>
         <h2 className="absolute inset-0 flex items-center justify-center text-[24px] font-bold">

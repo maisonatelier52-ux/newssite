@@ -142,36 +142,21 @@ export default function Footer() {
             Subscribe to our newsletter to get our newest articles instantly!
           </p>
 
-          {/* <form className="flex flex-col sm:flex-row">
+          <form className="w-full flex flex-col gap-3">
             <input
               type="email"
               name="email"
               required
               placeholder="Your email address"
-              className="h-[48px] flex-1 bg-gray-100 px-4 text-sm outline-none text-gray-900 placeholder-gray-500"
+              className="h-[48px] w-full bg-gray-100 px-4 text-sm outline-none text-gray-900 placeholder-gray-500 rounded"
             />
             <button
               type="submit"
-              className="h-[48px] px-6 bg-pink-600 text-white text-sm font-bold hover:bg-pink-700 transition-colors"
+              className="h-[48px] w-full px-4 bg-pink-600 text-white text-sm font-bold hover:bg-pink-700 transition-colors whitespace-nowrap flex items-center justify-center rounded"
             >
               Sign Up Now
             </button>
-          </form> */}
-          <form className="w-full flex flex-col sm:flex-row">
-  <input
-    type="email"
-    name="email"
-    required
-    placeholder="Your email address"
-    className="h-[48px] min-w-0 flex-1 bg-gray-100 px-4 text-sm outline-none text-gray-900 placeholder-gray-500"
-  />
-  <button
-    type="submit"
-    className="h-[48px] shrink-0 px-4 sm:px-6 bg-pink-600 text-white text-sm font-bold hover:bg-pink-700 transition-colors whitespace-nowrap flex items-center justify-center"
-  >
-    Sign Up Now
-  </button>
-</form>
+          </form>
 
           <label
             htmlFor="terms"

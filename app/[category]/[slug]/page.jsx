@@ -1,14 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { use, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {Bookmark, Share2, Printer, Mail, MoreHorizontal, ChevronLeft, ChevronRight, MessageSquare, Tag, Link2, } from "lucide-react";
-import {FaFacebookF, FaXTwitter, FaYoutube, FaTelegram, } from "react-icons/fa6";
+import {
+  Bookmark,
+  Share2,
+  Printer,
+  Mail,
+  MoreHorizontal,
+  ChevronLeft,
+  ChevronRight,
+  MessageSquare,
+  Tag,
+  Link2,
+} from "lucide-react";
+import {
+  FaFacebookF,
+  FaXTwitter,
+  FaYoutube,
+  FaTelegram,
+} from "react-icons/fa6";
 
 export default function ArticlePage({ params }) {
-  const { category, slug } = params;
-
+  const { category, slug } = use(params);
   const [activePage, setActivePage] = useState(1);
   const [email, setEmail] = useState("");
   const [comment, setComment] = useState("");
@@ -158,12 +173,7 @@ export default function ArticlePage({ params }) {
         <div className="relative w-full">
           {/* IMAGE — always its own fixed-height box, never covered */}
           <div className="relative w-full h-[220px] sm:h-[420px] lg:h-[520px] rounded overflow-hidden">
-            <Image
-              src={article.image}
-              alt={article.title}
-              fill
-              className="object-cover"
-            />
+            <Image src={article.image} alt={article.title} fill className="object-cover"/>
             <span className="hidden sm:block absolute bottom-4 right-4 text-[12px] text-white/80 italic">
               {article.photoCredit}
             </span>
@@ -183,13 +193,7 @@ export default function ArticlePage({ params }) {
 
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-3">
-                <Image
-                  src={article.author.avatar}
-                  alt={article.author.name}
-                  width={38}
-                  height={38}
-                  className="rounded-full object-cover"
-                />
+                <Image src={article.author.avatar} alt={article.author.name} width={38} height={38} className="rounded-full object-cover"/>
                 <div className="text-[12px]">
                   <span className="font-bold text-pink-500">
                     {article.author.name}
@@ -229,11 +233,9 @@ export default function ArticlePage({ params }) {
       {/* MAIN GRID */}
       <div className="max-w-[1300px] mx-auto px-5 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* SHARE RAIL — stretches full row height so it can stick the whole way down */}
+          {/* SHARE RAIL */}
           <div className="hidden lg:flex lg:col-span-1 flex-col items-center gap-4 sticky top-24 self-start">
-            <span className="text-[10px] font-bold text-gray-400 tracking-wide">
-              SHARE
-            </span>
+            <span className="text-[10px] font-bold text-gray-400 tracking-wide">SHARE</span>
             <button className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 hover:bg-blue-600 hover:text-white transition-colors">
               <FaFacebookF size={14} />
             </button>
@@ -256,9 +258,7 @@ export default function ArticlePage({ params }) {
             {/* SECTION HEADER */}
             <div className="flex items-center justify-between bg-gray-50 px-4 py-3 rounded mb-6">
               <div className="flex items-center gap-3">
-                <span className="bg-pink-600 text-white text-[11px] font-bold px-3 py-1 uppercase">
-                  Section
-                </span>
+                <span className="bg-pink-600 text-white text-[11px] font-bold px-3 py-1 uppercase">Section</span>
                 <p className="text-[14px] font-bold text-gray-900">
                   {article.sectionNumber} - {article.sectionTitle}
                 </p>
@@ -275,17 +275,12 @@ export default function ArticlePage({ params }) {
 
             {/* PARAGRAPH WITH DROP CAP */}
             <p className="text-[15px] leading-8 text-gray-700 mb-6">
-              <span className="float-left text-[60px] font-bold leading-[50px] pr-2 text-gray-900">
-                G
-              </span>
+              <span className="float-left text-[60px] font-bold leading-[50px] pr-2 text-gray-900">G</span>
               ood web design has visual weight, is{" "}
-              <a href="#" className="text-pink-600 underline font-semibold">
-                optimized for various devices
-              </a>
+              <a href="#" className="text-pink-600 underline font-semibold">optimized for various devices</a>
               , and has content that is prioritized for the medium. The most
               important elements of a web page should have more visual weight to{" "}
-              <span className="font-bold">"naturally attract"</span> a visitor's
-              attention.
+              <span className="font-bold">"naturally attract"</span> a visitor's attention.
             </p>
 
             <p className="text-[15px] leading-8 text-gray-700 mb-8">
@@ -358,10 +353,7 @@ export default function ArticlePage({ params }) {
               {furtherReading.map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <span className="text-pink-600 font-bold mt-[2px]">+</span>
-                  <Link
-                    href="#"
-                    className="text-[14px] font-bold text-gray-900 hover:text-pink-600 transition-colors"
-                  >
+                  <Link href="#" className="text-[14px] font-bold text-gray-900 hover:text-pink-600 transition-colors">
                     {item}
                   </Link>
                 </li>
@@ -370,16 +362,11 @@ export default function ArticlePage({ params }) {
 
             {/* QUICK LINK */}
             <div className="mb-8">
-              <h3 className="text-[15px] font-bold text-gray-900 mb-3">
-                Quick Link
-              </h3>
+              <h3 className="text-[15px] font-bold text-gray-900 mb-3">Quick Link</h3>
               <ul className="space-y-2">
                 {quickLinks.map((link) => (
                   <li key={link}>
-                    <Link
-                      href="#"
-                      className="text-[14px] font-semibold text-gray-800 hover:text-pink-600 transition-colors"
-                    >
+                    <Link href="#" className="text-[14px] font-semibold text-gray-800 hover:text-pink-600 transition-colors">
                       {link}
                     </Link>
                   </li>
@@ -453,33 +440,17 @@ export default function ArticlePage({ params }) {
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                  <input
-                    type="text"
-                    placeholder="Your name"
-                    className="h-[46px] bg-gray-100 px-4 text-sm outline-none"
-                  />
-                  <input
-                    type="email"
-                    placeholder="Your email"
-                    className="h-[46px] bg-gray-100 px-4 text-sm outline-none"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Your website"
-                    className="h-[46px] bg-gray-100 px-4 text-sm outline-none"
-                  />
+                  <input type="text" placeholder="Your name" className="h-[46px] bg-gray-100 px-4 text-sm outline-none"/>
+                  <input type="email" placeholder="Your email" className="h-[46px] bg-gray-100 px-4 text-sm outline-none"/>
+                  <input type="text" placeholder="Your website" className="h-[46px] bg-gray-100 px-4 text-sm outline-none"/>
                 </div>
 
                 <label className="flex items-center gap-2 text-[13px] text-gray-600 mb-5">
                   <input type="checkbox" />
-                  Save my name, email, and website in this browser for the next
-                  time I comment.
+                  Save my name, email, and website in this browser for the next time I comment.
                 </label>
 
-                <button
-                  type="submit"
-                  className="bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold px-6 py-3 transition-colors"
-                >
+                <button type="submit" className="bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold px-6 py-3 transition-colors">
                   Post Comment
                 </button>
               </form>
@@ -491,18 +462,11 @@ export default function ArticlePage({ params }) {
             {/* FOLLOW US */}
             <div className="text-center">
               <h3 className="text-[20px] font-bold text-gray-900">Follow US</h3>
-              <p className="text-[13px] text-gray-500 mb-5">
-                Find US on Social Medias
-              </p>
+              <p className="text-[13px] text-gray-500 mb-5">Find US on Social Medias</p>
               <div className="grid grid-cols-4 gap-3">
                 {followUs.map((social) => (
-                  <div
-                    key={social.label}
-                    className="flex flex-col items-center"
-                  >
-                    <div
-                      className={`w-12 h-12 flex items-center justify-center rounded-full text-white text-[16px] mb-2 ${social.bg}`}
-                    >
+                  <div key={social.label} className="flex flex-col items-center">
+                    <div className={`w-12 h-12 flex items-center justify-center rounded-full text-white text-[16px] mb-2 ${social.bg}`}>
                       {social.icon}
                     </div>
                     <p className="text-[12px] font-bold text-gray-900">
@@ -516,54 +480,31 @@ export default function ArticlePage({ params }) {
 
             {/* NEWSLETTER */}
             <div className="border border-gray-200 rounded p-6 text-center">
-              <p className="text-pink-600 text-[24px] font-extrabold mb-3">
-                FOXIZ
-              </p>
-              <h3 className="text-[18px] font-bold text-gray-900 mb-2">
-                Weekly Newsletter
-              </h3>
+              <p className="text-pink-600 text-[24px] font-extrabold mb-3">FOXIZ</p>
+              <h3 className="text-[18px] font-bold text-gray-900 mb-2">Weekly Newsletter</h3>
               <p className="text-[13px] text-gray-500 mb-5">
-                Subscribe to our newsletter to get our newest articles
-                instantly!
+                Subscribe to our newsletter to get our newest articles instantly!
               </p>
 
               <form onSubmit={handleSubscribe} className="space-y-3">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  className="w-full h-[46px] bg-gray-100 px-4 text-sm outline-none"
-                />
-                <button
-                  type="submit"
-                  className="w-full bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold py-3 transition-colors"
-                >
+                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email address" className="w-full h-[46px] bg-gray-100 px-4 text-sm outline-none"/>
+                <button type="submit" className="w-full bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold py-3 transition-colors">
                   Sign Up Now
                 </button>
               </form>
 
               <label className="flex items-start gap-2 mt-4 text-[12px] text-gray-600 text-left">
-                <input type="checkbox" className="mt-1" />I have read and agree
-                to the terms &amp; conditions
+                <input type="checkbox" className="mt-1" />I have read and agree to the terms &amp; conditions
               </label>
             </div>
 
             {/* POPULAR NEWS */}
             <div>
-              <h3 className="text-[18px] font-bold text-gray-900 mb-4">
-                Popular News
-              </h3>
+              <h3 className="text-[18px] font-bold text-gray-900 mb-4">Popular News</h3>
 
               <Link href="#" className="block group mb-4">
                 <div className="relative w-full h-[180px] mb-3">
-                  <Image
-                    src={popularMain.image}
-                    alt={popularMain.title}
-                    fill
-                    className="object-cover rounded"
-                  />
+                  <Image src={popularMain.image} alt={popularMain.title} fill className="object-cover rounded"/>
                   <span className="absolute bottom-2 left-2 bg-teal-600 text-white text-[10px] font-bold px-2 py-1 uppercase">
                     {popularMain.category}
                   </span>
@@ -586,10 +527,7 @@ export default function ArticlePage({ params }) {
                           {item.badge}
                         </span>
                       )}
-                      <Link
-                        href="#"
-                        className="font-bold text-gray-900 hover:text-pink-600 transition-colors"
-                      >
+                      <Link href="#" className="font-bold text-gray-900 hover:text-pink-600 transition-colors">
                         {item.title}
                       </Link>
                     </p>
@@ -600,20 +538,16 @@ export default function ArticlePage({ params }) {
 
             {/* ADVERTISEMENT */}
             <div>
-              <p className="text-center text-[12px] text-gray-400 mb-3">
-                - Advertisement -
-              </p>
+              <p className="text-center text-[12px] text-gray-400 mb-3">- Advertisement -</p>
               <div className="w-full h-[220px] bg-gray-100 flex items-center justify-center rounded">
-                <p className="text-[14px] font-semibold text-gray-500">
-                  Right Place for Your Ads
-                </p>
+                <p className="text-[14px] font-semibold text-gray-500">Right Place for Your Ads</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* YOU MIGHT ALSO LIKE — full-width section, outside the article/sidebar grid */}
+      {/* YOU MIGHT ALSO LIKE */}
       <div className="max-w-[1300px] mx-auto px-5 lg:px-8 pb-14">
         <h2 className="flex items-center gap-2 text-[20px] font-bold text-gray-900 pb-3 border-b-2 border-gray-900 mb-6">
           <span className="w-3 h-3 bg-pink-600 inline-block" />
@@ -624,12 +558,7 @@ export default function ArticlePage({ params }) {
           {relatedPosts.map((post) => (
             <Link key={post.id} href="#" className="group">
               <div className="relative w-full h-[180px] mb-3">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  className="object-cover rounded"
-                />
+                <Image src={post.image} alt={post.title} fill className="object-cover rounded"/>
                 <span className="absolute bottom-2 left-2 bg-teal-600 text-white text-[10px] font-bold px-2 py-1 uppercase">
                   {post.category}
                 </span>

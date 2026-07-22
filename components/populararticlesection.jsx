@@ -56,16 +56,8 @@ export default function PopularArticleSection({ title = "Most Read", posts = [] 
       {/* Articles Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {renderPosts.map((post) => (
-          <div
-            key={post.id}
-            className="relative h-[380px] rounded overflow-hidden group"
-          >
-            <Image
-              src={post.image}
-              alt={post.title}
-              fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-            />
+          <div key={post.id} className="relative h-[380px] rounded overflow-hidden group">
+            <Image src={post.image} alt={post.title} fill className="object-cover transition-transform duration-300 group-hover:scale-105"/>
             <div className="absolute inset-0 bg-black/45" />
 
             <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
@@ -74,13 +66,7 @@ export default function PopularArticleSection({ title = "Most Read", posts = [] 
               </h3>
 
               <div className="flex items-center gap-2 text-[13px] text-gray-200">
-                <Image
-                  src={post.avatar}
-                  alt={post.author}
-                  width={28}
-                  height={28}
-                  className="rounded-full object-cover"
-                />
+                <Image src={post.avatar} alt={post.author} width={28} height={28} className="rounded-full object-cover"/>
                 <span className="font-bold text-white">{post.author}</span>
                 <span className="text-gray-400">|</span>
                 <span>{post.date}</span>

@@ -1,15 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { use, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Bookmark, ChevronRight, Megaphone, BadgeCheck } from "lucide-react";
-import { FaFacebookF, FaXTwitter, FaInstagram, FaPinterestP, FaVk, FaTelegram, FaYoutube, } from "react-icons/fa6";
+import {
+  FaFacebookF,
+  FaXTwitter,
+  FaInstagram,
+  FaPinterestP,
+  FaVk,
+  FaTelegram,
+  FaYoutube,
+} from "react-icons/fa6";
+
+function RatingBar({ score, label }) {
+  return (
+    <div className="flex items-center gap-2 mt-2">
+      <div className="flex h-[6px] w-[90px] rounded overflow-hidden">
+        <span className="w-1/3 bg-red-500" />
+        <span className="w-1/3 bg-yellow-400" />
+        <span className="w-1/3 bg-green-500" />
+      </div>
+      <span className="text-[13px] font-bold text-gray-900">
+        {score} <span className="font-normal text-gray-500">out of 10</span>
+      </span>
+      <span className="text-[13px] text-gray-500">· {label}</span>
+    </div>
+  );
+}
 
 export default function AuthorPage({ params }) {
-  const { author } = params;
+  const { author } = use(params);
 
   const [activePage, setActivePage] = useState(1);
+  const [email, setEmail] = useState("");
 
   // ---------- Dummy data (replace with real fetch using `author`) ----------
   const authorInfo = {
@@ -154,7 +179,6 @@ export default function AuthorPage({ params }) {
   ];
 
   const totalPages = 9;
-  const [email, setEmail] = useState("");
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -162,28 +186,12 @@ export default function AuthorPage({ params }) {
     setEmail("");
   };
 
-  const RatingBar = ({ score, label }) => (
-    <div className="flex items-center gap-2 mt-2">
-      <div className="flex h-[6px] w-[90px] rounded overflow-hidden">
-        <span className="w-1/3 bg-red-500" />
-        <span className="w-1/3 bg-yellow-400" />
-        <span className="w-1/3 bg-green-500" />
-      </div>
-      <span className="text-[13px] font-bold text-gray-900">
-        {score} <span className="font-normal text-gray-500">out of 10</span>
-      </span>
-      <span className="text-[13px] text-gray-500">· {label}</span>
-    </div>
-  );
-
   return (
     <main className="w-full bg-white">
       {/* BREADCRUMB */}
       <div className="max-w-[1300px] mx-auto px-5 lg:px-8 pt-8">
         <nav className="text-[13px] font-semibold text-gray-500 mb-6">
-          <Link href="/" className="hover:text-pink-600 transition-colors">
-            Standard News
-          </Link>
+          <Link href="/" className="hover:text-pink-600 transition-colors">Standard News</Link>
           <span className="mx-2">&gt;</span>
           <span className="text-gray-800">Articles by: {authorInfo.name}</span>
         </nav>
@@ -191,20 +199,11 @@ export default function AuthorPage({ params }) {
         {/* AUTHOR HEADER */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-dotted border-gray-300">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
-            <Image
-              src={authorInfo.avatar}
-              alt={authorInfo.name}
-              width={90}
-              height={90}
-              className="rounded-full object-cover flex-shrink-0"
-            />
+            <Image src={authorInfo.avatar} alt={authorInfo.name} width={90} height={90} className="rounded-full object-cover flex-shrink-0"/>
             <div>
               <h1 className="flex items-center justify-center sm:justify-start gap-2 text-[26px] font-bold text-gray-900 underline decoration-pink-600 decoration-dotted underline-offset-8">
                 {authorInfo.name}
-                <BadgeCheck
-                  size={20}
-                  className="text-green-500 fill-green-500 text-white"
-                />
+                <BadgeCheck size={20} className="text-green-500 fill-green-500 text-white"/>
               </h1>
               <p className="text-[14px] text-gray-600 leading-6 mt-3 max-w-[650px]">
                 {authorInfo.bio}
@@ -217,11 +216,7 @@ export default function AuthorPage({ params }) {
                 <span className="text-gray-500">Follow:</span>
                 <div className="flex items-center gap-3">
                   {authorInfo.socials.map((s, idx) => (
-                    <a
-                      key={idx}
-                      href={s.href}
-                      className="text-gray-700 hover:text-pink-600 transition-colors"
-                    >
+                    <a key={idx} href={s.href} className="text-gray-700 hover:text-pink-600 transition-colors">
                       {s.icon}
                     </a>
                   ))}
@@ -248,12 +243,7 @@ export default function AuthorPage({ params }) {
               {posts.map((post) => (
                 <div key={post.id}>
                   <div className="relative w-full h-[180px] mb-4">
-                    <Image
-                      src={post.image}
-                      alt={post.title}
-                      fill
-                      className="object-cover rounded"
-                    />
+                    <Image src={post.image} alt={post.title} fill className="object-cover rounded"/>
                     <span
                       className={`absolute bottom-2 left-2 text-white text-[10px] font-bold px-2 py-1 uppercase ${
                         categoryColors[post.category] || "bg-gray-600"
@@ -286,13 +276,7 @@ export default function AuthorPage({ params }) {
                       </span>
                     ) : (
                       <div className="flex items-center gap-2 text-[12px] font-semibold text-gray-800">
-                        <Image
-                          src={authorInfo.avatar}
-                          alt={authorInfo.name}
-                          width={22}
-                          height={22}
-                          className="rounded-full object-cover"
-                        />
+                        <Image src={authorInfo.avatar} alt={authorInfo.name} width={22} height={22} className="rounded-full object-cover"/>
                         {authorInfo.name}
                         <span className="text-gray-400 font-normal">|</span>
                         <span className="text-gray-500 font-normal">
@@ -335,6 +319,7 @@ export default function AuthorPage({ params }) {
                   {num}
                 </button>
               ))}
+              <span className="px-1 text-gray-400" />
               <button className="w-9 h-9 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100">
                 <ChevronRight size={16} />
               </button>
@@ -346,18 +331,11 @@ export default function AuthorPage({ params }) {
             {/* FOLLOW US */}
             <div className="text-center">
               <h3 className="text-[20px] font-bold text-gray-900">Follow US</h3>
-              <p className="text-[13px] text-gray-500 mb-5">
-                Find US on Social Medias
-              </p>
+              <p className="text-[13px] text-gray-500 mb-5">Find US on Social Medias</p>
               <div className="grid grid-cols-4 gap-3">
                 {followUs.map((social) => (
-                  <div
-                    key={social.label}
-                    className="flex flex-col items-center"
-                  >
-                    <div
-                      className={`w-12 h-12 flex items-center justify-center rounded-full text-white text-[16px] mb-2 ${social.bg}`}
-                    >
+                  <div key={social.label} className="flex flex-col items-center">
+                    <div className={`w-12 h-12 flex items-center justify-center rounded-full text-white text-[16px] mb-2 ${social.bg}`}>
                       {social.icon}
                     </div>
                     <p className="text-[12px] font-bold text-gray-900">
@@ -371,54 +349,29 @@ export default function AuthorPage({ params }) {
 
             {/* NEWSLETTER */}
             <div className="border border-gray-200 rounded p-6 text-center">
-              <p className="text-pink-600 text-[24px] font-extrabold mb-3">
-                FOXIZ
-              </p>
-              <h3 className="text-[18px] font-bold text-gray-900 mb-2">
-                Weekly Newsletter
-              </h3>
-              <p className="text-[13px] text-gray-500 mb-5">
-                Subscribe to our newsletter to get our newest articles
-                instantly!
-              </p>
+              <p className="text-pink-600 text-[24px] font-extrabold mb-3">FOXIZ</p>
+              <h3 className="text-[18px] font-bold text-gray-900 mb-2">Weekly Newsletter</h3>
+              <p className="text-[13px] text-gray-500 mb-5">Subscribe to our newsletter to get our newest articles instantly!</p>
 
               <form onSubmit={handleSubscribe} className="space-y-3">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  className="w-full h-[46px] bg-gray-100 px-4 text-sm outline-none"
-                />
-                <button
-                  type="submit"
-                  className="w-full bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold py-3 transition-colors"
-                >
+                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email address" className="w-full h-[46px] bg-gray-100 px-4 text-sm outline-none"/>
+                <button type="submit" className="w-full bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold py-3 transition-colors">
                   Sign Up Now
                 </button>
               </form>
 
               <label className="flex items-start gap-2 mt-4 text-[12px] text-gray-600 text-left">
-                <input type="checkbox" className="mt-1" />I have read and agree
-                to the terms &amp; conditions
+                <input type="checkbox" className="mt-1" />I have read and agree to the terms &amp; conditions
               </label>
             </div>
 
             {/* POPULAR NEWS */}
             <div>
-              <h3 className="text-[18px] font-bold text-gray-900 mb-4">
-                Popular News
-              </h3>
+              <h3 className="text-[18px] font-bold text-gray-900 mb-4">Popular News</h3>
 
               <Link href="#" className="block group mb-4">
                 <div className="relative w-full h-[180px] mb-3">
-                  <Image
-                    src={popularMain.image}
-                    alt={popularMain.title}
-                    fill
-                    className="object-cover rounded"
-                  />
+                  <Image src={popularMain.image} alt={popularMain.title} fill className="object-cover rounded"/>
                   <span className="absolute bottom-2 left-2 bg-green-600 text-white text-[10px] font-bold px-2 py-1 uppercase">
                     {popularMain.category}
                   </span>
@@ -441,10 +394,7 @@ export default function AuthorPage({ params }) {
                           {item.badge}
                         </span>
                       )}
-                      <Link
-                        href="#"
-                        className="font-bold text-gray-900 hover:text-pink-600 transition-colors"
-                      >
+                      <Link href="#" className="font-bold text-gray-900 hover:text-pink-600 transition-colors">
                         {item.title}
                       </Link>
                     </p>
@@ -455,16 +405,9 @@ export default function AuthorPage({ params }) {
 
             {/* ADVERTISEMENT */}
             <div>
-              <p className="text-center text-[12px] text-gray-400 mb-3">
-                - Advertisement -
-              </p>
+              <p className="text-center text-[12px] text-gray-400 mb-3">- Advertisement -</p>
               <div className="relative w-full h-[220px] rounded overflow-hidden">
-                <Image
-                  src="/images/ad.webp"
-                  alt="Advertisement"
-                  fill
-                  className="object-cover"
-                />
+                <Image src="/images/ad.webp" alt="Advertisement" fill className="object-cover"/>
               </div>
             </div>
           </div>

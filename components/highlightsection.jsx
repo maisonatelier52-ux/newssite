@@ -2,12 +2,7 @@
 
 import Image from "next/image";
 import { Bookmark } from "lucide-react";
-import {
-  FaFacebookF,
-  FaXTwitter,
-  FaPinterestP,
-  FaInstagram,
-} from "react-icons/fa6";
+import { FaFacebookF, FaXTwitter, FaPinterestP, FaInstagram, } from "react-icons/fa6";
 
 export default function HighlightedSection({ title = "Insider" }) {
   // Dummy data
@@ -43,10 +38,7 @@ export default function HighlightedSection({ title = "Insider" }) {
           <h2 className="text-[20px] font-bold border-l-4 border-teal-600 pl-3">
             {title}
           </h2>
-          <a
-            href="#"
-            className="text-[13px] font-bold uppercase tracking-wide hover:text-teal-600 transition-colors"
-          >
+          <a href="#" className="text-[13px] font-bold uppercase tracking-wide hover:text-teal-600 transition-colors">
             View All
           </a>
         </div>
@@ -56,13 +48,7 @@ export default function HighlightedSection({ title = "Insider" }) {
           <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-12 gap-6">
             {/* IMAGE */}
             <div className="sm:col-span-5 relative">
-              <Image
-                src={mainPost.image}
-                alt={mainPost.title}
-                width={500}
-                height={340}
-                className="w-full h-[300px] object-cover rounded"
-              />
+              <Image src={mainPost.image} alt={mainPost.title} width={500} height={340} className="w-full h-[300px] object-cover rounded"/>
               <span className="absolute bottom-3 left-3 bg-teal-600 text-white text-[11px] font-bold px-3 py-1 uppercase">
                 {mainPost.category}
               </span>
@@ -89,16 +75,12 @@ export default function HighlightedSection({ title = "Insider" }) {
               SOCIALS
             </span>
 
-            <h3 className="relative z-10 text-[20px] font-bold mb-6">
-              Follow Us
-            </h3>
+            <h3 className="relative z-10 text-[20px] font-bold mb-6">Follow Us</h3>
 
             <div className="relative z-10 grid grid-cols-4 gap-4">
               {socialStats.map((social, idx) => (
                 <div key={idx} className="flex flex-col items-center text-center">
-                  <div
-                    className={`w-14 h-14 flex items-center justify-center rounded-full text-[18px] mb-2 ${social.bg} ${social.color}`}
-                  >
+                  <div className={`w-14 h-14 flex items-center justify-center rounded-full text-[18px] mb-2 ${social.bg} ${social.color}`}>
                     {social.icon}
                   </div>
                   <p className="text-[15px] font-bold text-gray-900">
@@ -115,13 +97,7 @@ export default function HighlightedSection({ title = "Insider" }) {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 mt-10">
           {smallPosts.map((post) => (
             <div key={post.id} className="flex flex-col gap-2">
-              <Image
-                src={post.image}
-                alt={post.title}
-                width={280}
-                height={200}
-                className="w-full h-[160px] object-cover rounded"
-              />
+              <Image src={post.image} alt={post.title} width={280} height={200} className="w-full h-[160px] object-cover rounded"/>
               <h3 className="text-[14px] font-bold leading-5 text-gray-900">
                 {post.title}
               </h3>

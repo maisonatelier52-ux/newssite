@@ -27,13 +27,7 @@ export default function HorizontalSection({ title = "Section Title", posts = [],
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         {renderPosts.slice(0, 6).map((post) => (
           <div key={post.id} className="flex flex-col">
-            <Image
-              src={post.image}
-              alt={post.title}
-              width={160}
-              height={120}
-              className="w-full h-[120px] sm:h-[130px] lg:h-[140px] object-cover rounded"
-            />
+            <Image src={post.image} alt={post.title} width={160} height={120} className="w-full h-[120px] sm:h-[130px] lg:h-[140px] object-cover rounded"/>
             <h3 className="text-[12px] font-bold mt-1 leading-5">{post.title}</h3>
             <p className="text-[10px] text-gray-500 mt-1">{post.date}</p>
             <Bookmark size={14} className="mt-1" />
@@ -44,13 +38,8 @@ export default function HorizontalSection({ title = "Section Title", posts = [],
       {/* Advertisement Banner - Smaller Width */}
       <div className="mt-6 w-full flex justify-center">
         <div className="w-full sm:w-[600px] lg:w-[700px]">
-          <Image
-            src={adImage}        // <-- Pass your ad.webp here
-            alt="Advertisement"
-            width={700}
-            height={150}
-            className="w-full h-[150px] sm:h-[180px] lg:h-[100px] object-cover rounded"
-          />
+          <Image src={adImage}        // <-- Pass your ad.webp here
+            alt="Advertisement" width={700} height={150} className="w-full h-[150px] sm:h-[180px] lg:h-[100px] object-cover rounded"/>
         </div>
       </div>
     </section>

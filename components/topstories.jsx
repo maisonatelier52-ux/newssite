@@ -92,18 +92,10 @@ export default function TopStories({ title = "Latest News", posts = [] }) {
             }`}
           >
             {row.map((post) => (
-              <div
-                key={post.id}
-                className="flex flex-row gap-4 sm:px-6 first:sm:pl-0 last:sm:pr-0"
-              >
+              <div key={post.id} className="flex flex-row gap-4 sm:px-6 first:sm:pl-0 last:sm:pr-0">
                 {/* IMAGE */}
                 <div className="relative flex-shrink-0 w-[170px] h-[170px]">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    className="object-cover rounded"
-                  />
+                  <Image src={post.image} alt={post.title} fill className="object-cover rounded"/>
                   <span className="absolute bottom-2 left-2 bg-teal-600 text-white text-[10px] font-bold px-2 py-1 uppercase">
                     {post.category}
                   </span>

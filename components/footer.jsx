@@ -1,32 +1,12 @@
 import Link from "next/link";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaPinterestP,
-  FaXTwitter,
-} from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaPinterestP, FaXTwitter, } from "react-icons/fa6";
 
 export default function Footer() {
-  const categories = [
-    "ES Money",
-    "U.K News",
-    "The Escapist",
-    "Insider",
-    "Science",
-    "Technology",
-    "LifeStyle",
-    "Marketing",
-  ];
+  const categories = ["ES Money", "U.K News", "The Escapist", "Insider", "Science", "Technology", "LifeStyle", "Marketing",];
 
   const quickLinks = ["My Bookmark", "Interests", "Contact Us", "Blog Index"];
 
-  const topCategories = [
-    "The Escapist",
-    "U.K News",
-    "Entertainment",
-    "ES Money",
-  ];
+  const topCategories = ["The Escapist", "U.K News", "Entertainment", "ES Money",];
 
   const socialIcons = [
     { Icon: FaFacebookF, label: "Facebook" },
@@ -45,19 +25,13 @@ export default function Footer() {
             {/* TITLE */}
             <div className="flex items-center gap-3">
               <span className="w-[7px] h-[24px] bg-pink-600" />
-              <h2 className="text-[20px] font-bold text-gray-900">
-                Categories
-              </h2>
+              <h2 className="text-[20px] font-bold text-gray-900">Categories</h2>
             </div>
 
             {/* CATEGORY LINKS */}
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
               {categories.map((cat) => (
-                <Link
-                  key={cat}
-                  href="#"
-                  className="text-gray-900 hover:text-pink-600 transition-colors"
-                >
+                <Link key={cat} href="#" className="text-gray-900 hover:text-pink-600 transition-colors">
                   {cat}
                 </Link>
               ))}
@@ -73,22 +47,12 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* ABOUT */}
         <div>
-          <h3 className="text-[17px] font-bold mb-5 text-gray-900">
-            About US
-          </h3>
-          <p className="text-[15px] leading-7 text-gray-800">
-            We influence 20 million users and is the number one business and
-            technology news network on the planet.
-          </p>
+          <h3 className="text-[17px] font-bold mb-5 text-gray-900">About US</h3>
+          <p className="text-[15px] leading-7 text-gray-800">We influence 20 million users and is the number one business and technology news network on the planet.</p>
 
           <div className="flex items-center gap-4 mt-6">
             {socialIcons.map(({ Icon, label }) => (
-              <Link
-                key={label}
-                href="#"
-                aria-label={label}
-                className="text-gray-900 hover:text-pink-600 transition-colors"
-              >
+              <Link key={label} href="#" aria-label={label} className="text-gray-900 hover:text-pink-600 transition-colors">
                 <Icon size={18} />
               </Link>
             ))}
@@ -97,16 +61,11 @@ export default function Footer() {
 
         {/* QUICK LINK */}
         <div>
-          <h3 className="text-[17px] font-bold mb-5 text-gray-900">
-            Quick Link
-          </h3>
+          <h3 className="text-[17px] font-bold mb-5 text-gray-900">Quick Link</h3>
           <ul className="space-y-3 text-[15px] font-semibold">
             {quickLinks.map((link) => (
               <li key={link}>
-                <Link
-                  href="#"
-                  className="text-gray-900 hover:text-pink-600 transition-colors"
-                >
+                <Link href="#" className="text-gray-900 hover:text-pink-600 transition-colors">
                   {link}
                 </Link>
               </li>
@@ -116,16 +75,11 @@ export default function Footer() {
 
         {/* TOP CATEGORIES */}
         <div>
-          <h3 className="text-[17px] font-bold mb-5 text-gray-900">
-            Top Categories
-          </h3>
+          <h3 className="text-[17px] font-bold mb-5 text-gray-900">Top Categories</h3>
           <ul className="space-y-3 text-[15px] font-semibold">
             {topCategories.map((cat) => (
               <li key={cat}>
-                <Link
-                  href="#"
-                  className="text-gray-900 hover:text-pink-600 transition-colors"
-                >
+                <Link href="#" className="text-gray-900 hover:text-pink-600 transition-colors">
                   {cat}
                 </Link>
               </li>
@@ -135,33 +89,17 @@ export default function Footer() {
 
         {/* SUBSCRIBE */}
         <div>
-          <h3 className="text-[17px] font-bold mb-5 text-gray-900">
-            Subscribe US
-          </h3>
-          <p className="text-[15px] leading-7 mb-5 text-gray-800">
-            Subscribe to our newsletter to get our newest articles instantly!
-          </p>
+          <h3 className="text-[17px] font-bold mb-5 text-gray-900">Subscribe US</h3>
+          <p className="text-[15px] leading-7 mb-5 text-gray-800">Subscribe to our newsletter to get our newest articles instantly!</p>
 
           <form className="w-full flex flex-col gap-3">
-            <input
-              type="email"
-              name="email"
-              required
-              placeholder="Your email address"
-              className="h-[48px] w-full bg-gray-100 px-4 text-sm outline-none text-gray-900 placeholder-gray-500 rounded"
-            />
-            <button
-              type="submit"
-              className="h-[48px] w-full px-4 bg-pink-600 text-white text-sm font-bold hover:bg-pink-700 transition-colors whitespace-nowrap flex items-center justify-center rounded"
-            >
+            <input type="email" name="email" required placeholder="Your email address" className="h-[48px] w-full bg-gray-100 px-4 text-sm outline-none text-gray-900 placeholder-gray-500 rounded"/>
+            <button type="submit" className="h-[48px] w-full px-4 bg-pink-600 text-white text-sm font-bold hover:bg-pink-700 transition-colors whitespace-nowrap flex items-center justify-center rounded">
               Sign Up Now
             </button>
           </form>
 
-          <label
-            htmlFor="terms"
-            className="flex items-start gap-2 mt-4 text-gray-600 text-xs"
-          >
+          <label htmlFor="terms" className="flex items-start gap-2 mt-4 text-gray-600 text-xs">
             <input id="terms" type="checkbox" />
             <span>I have read and agree to the terms &amp; conditions</span>
           </label>

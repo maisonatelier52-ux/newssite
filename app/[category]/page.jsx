@@ -1,15 +1,16 @@
 "use client";
 
+import { use } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Bookmark } from "lucide-react";
 
 export default function CategoryPage({ params }) {
-  const { category } = params;
+  const { category } = use(params);
 
   // ---------- Dummy data (replace with real fetch using `category`) ----------
   const categoryInfo = {
-    title: "U.K News",
+    title: category || "U.K News",
     description:
       "Politics is the art of looking for trouble, finding it everywhere, diagnosing it incorrectly and applying the wrong remedies.",
     promoImage: "/images/news2.webp",
@@ -116,13 +117,9 @@ export default function CategoryPage({ params }) {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="max-w-[600px]">
             <nav className="text-[13px] font-semibold text-gray-500 mb-3">
-              <Link href="/" className="hover:text-pink-600 transition-colors">
-                Standard News
-              </Link>
+              <Link href="/" className="hover:text-pink-600 transition-colors">Standard News</Link>
               <span className="mx-2">&gt;</span>
-              <Link href="/blog" className="hover:text-pink-600 transition-colors">
-                Blog
-              </Link>
+              <Link href="/blog" className="hover:text-pink-600 transition-colors">Blog</Link>
               <span className="mx-2">&gt;</span>
               <span className="text-gray-800 capitalize">{categoryInfo.title}</span>
             </nav>
@@ -137,12 +134,7 @@ export default function CategoryPage({ params }) {
           </div>
 
           <div className="relative w-full lg:w-[380px] h-[200px] flex-shrink-0 rounded overflow-hidden">
-            <Image
-              src={categoryInfo.promoImage}
-              alt={categoryInfo.title}
-              fill
-              className="object-cover"
-            />
+            <Image src={categoryInfo.promoImage} alt={categoryInfo.title} fill className="object-cover" />
           </div>
         </div>
       </div>
@@ -152,12 +144,7 @@ export default function CategoryPage({ params }) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* HERO POST */}
           <div className="lg:col-span-2 relative h-[350px] sm:h-[480px] rounded overflow-hidden group">
-            <Image
-              src={heroPost.image}
-              alt={heroPost.title}
-              fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-            />
+            <Image src={heroPost.image} alt={heroPost.title} fill className="object-cover transition-transform duration-300 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
             <div className="absolute bottom-0 left-0 p-6 text-white w-full">
@@ -171,13 +158,7 @@ export default function CategoryPage({ params }) {
                 {heroPost.description}
               </p>
               <div className="flex items-center gap-2 text-[13px]">
-                <Image
-                  src={heroPost.avatar}
-                  alt={heroPost.author}
-                  width={26}
-                  height={26}
-                  className="rounded-full object-cover"
-                />
+                <Image src={heroPost.avatar} alt={heroPost.author} width={26} height={26} className="rounded-full object-cover" />
                 <span className="font-bold">{heroPost.author}</span>
                 <span className="text-gray-400">|</span>
                 <span className="text-gray-300">{heroPost.date}</span>
@@ -188,16 +169,8 @@ export default function CategoryPage({ params }) {
           {/* SIDE POSTS */}
           <div className="flex flex-col gap-5">
             {sidePosts.map((post) => (
-              <div
-                key={post.id}
-                className="relative flex-1 min-h-[165px] sm:min-h-[230px] rounded overflow-hidden group"
-              >
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+              <div key={post.id} className="relative flex-1 min-h-[165px] sm:min-h-[230px] rounded overflow-hidden group">
+                <Image src={post.image} alt={post.title} fill className="object-cover transition-transform duration-300 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
                 <div className="absolute bottom-0 left-0 p-4 text-white w-full">
@@ -210,13 +183,7 @@ export default function CategoryPage({ params }) {
                     {post.title}
                   </h3>
                   <div className="flex items-center gap-2 text-[12px]">
-                    <Image
-                      src={post.avatar}
-                      alt={post.author}
-                      width={22}
-                      height={22}
-                      className="rounded-full object-cover"
-                    />
+                    <Image src={post.avatar} alt={post.author} width={22} height={22} className="rounded-full object-cover" />
                     <span className="font-bold">{post.author}</span>
                     <span className="text-gray-400">|</span>
                     <span className="text-gray-300">{post.date}</span>
@@ -230,16 +197,9 @@ export default function CategoryPage({ params }) {
 
       {/* ADVERTISEMENT */}
       <div className="max-w-[1300px] mx-auto px-5 lg:px-8 mt-10">
-        <p className="text-center text-[12px] text-gray-400 mb-3">
-          - Advertisement -
-        </p>
+        <p className="text-center text-[12px] text-gray-400 mb-3">- Advertisement -</p>
         <div className="relative w-full h-[110px] rounded overflow-hidden">
-          <Image
-            src="/images/ad.webp"
-            alt="Advertisement"
-            fill
-            className="object-cover"
-          />
+          <Image src="/images/ad.webp" alt="Advertisement" fill className="object-cover" />
         </div>
       </div>
 
@@ -254,12 +214,7 @@ export default function CategoryPage({ params }) {
           {latestPosts.map((post) => (
             <Link key={post.id} href="#" className="group">
               <div className="relative w-full h-[200px] mb-4">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  className="object-cover rounded"
-                />
+                <Image src={post.image} alt={post.title} fill className="object-cover rounded" />
                 <span className="absolute bottom-2 left-2 bg-pink-600 text-white text-[10px] font-bold px-2 py-1 uppercase">
                   {post.category}
                 </span>
@@ -275,13 +230,7 @@ export default function CategoryPage({ params }) {
 
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-[12px] font-semibold text-gray-800">
-                  <Image
-                    src={post.avatar}
-                    alt={post.author}
-                    width={22}
-                    height={22}
-                    className="rounded-full object-cover"
-                  />
+                  <Image src={post.avatar} alt={post.author} width={22} height={22} className="rounded-full object-cover" />
                   {post.author}
                   <span className="text-gray-400 font-normal">|</span>
                   <span className="text-gray-500 font-normal">{post.date}</span>

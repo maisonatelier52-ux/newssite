@@ -1,0 +1,35 @@
+{
+  "Ryan Sillers": {
+    "slug": "ryan-sillers",
+    "role": "Senior Editor",
+    "avatar": "/images/author.webp",
+    "bio": "A senior editor for The Mars that left the company to join the team of Foxiz as a news editor and content creator. An artist by nature who enjoys video games, guitars, action figures, cooking, painting, drawing and good music.",
+    "socials": [
+      { "type": "facebook", "href": "#" },
+      { "type": "instagram", "href": "#" },
+      { "type": "pinterest", "href": "#" },
+      { "type": "vk", "href": "#" },
+      { "type": "telegram", "href": "#" }
+    ]
+  },
+  "Amelia Carter": {
+    "slug": "amelia-carter",
+    "role": "U.K News Correspondent",
+    "avatar": "/images/author2.webp",
+    "bio": "Amelia covers U.K. politics and current affairs, with a decade of reporting experience across national newsrooms.",
+    "socials": [
+      { "type": "facebook", "href": "#" },
+      { "type": "telegram", "href": "#" }
+    ]
+  },
+  "James Whitfield": {
+    "slug": "james-whitfield",
+    "role": "Technology Editor",
+    "avatar": "/images/author3.webp",
+    "bio": "James writes about consumer tech, gadgets, and the companies shaping the industry. Coffee-powered and always testing something new.",
+    "socials": [
+      { "type": "instagram", "href": "#" },
+      { "type": "pinterest", "href": "#" }
+    ]
+  }
+}

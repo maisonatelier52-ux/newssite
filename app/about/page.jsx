@@ -46,15 +46,14 @@ return(
 
 {/* HERO */}
 
-<section className="relative h-[420px] flex items-center justify-center overflow-hidden bg-black">
+<section className="relative h-[440px] flex items-center justify-center overflow-hidden bg-black">
 
 <Image src="/images/news1.webp" alt="About" fill className="object-cover opacity-40"/>
 
 <div className=" relative z-10 text-center text-white px-5 max-w-3xl">
 <h1 className="text-4xl lg:text-6xl font-bold mb-5">About Our Newsroom</h1>
-<p className="text-gray-200 leading-8 text-base lg:text-lg">
-Delivering trusted journalism, breaking stories and meaningful insights that help readers understand the world.
-</p>
+<p className="text-gray-200 leading-8 text-base lg:text-lg">Delivering trusted journalism, breaking stories and 
+meaningful insights that help readers understand the world.</p>
 </div>
 
 </section>
@@ -69,9 +68,8 @@ Delivering trusted journalism, breaking stories and meaningful insights that hel
 <div>
 <span className="text-pink-600 font-bold text-sm">WHO WE ARE</span>
 <h2 className="text-3xl font-bold mt-3 mb-5">A Modern Digital News Platform Built For The Future</h2>
-<p className="text-gray-600 leading-8 mb-4">
-We are an independent digital newsroom focused on delivering high-quality journalism across business, technology, lifestyle, entertainment and global affairs.
-</p>
+<p className="text-gray-600 leading-8 mb-4">We are an independent digital newsroom focused on delivering high-quality 
+journalism across business, technology, lifestyle, entertainment and global affairs.</p>
 <p className="text-gray-600 leading-8">Our mission is to provide accurate information, deeper analysis and stories that matter.</p>
 </div>
 

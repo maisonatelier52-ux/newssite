@@ -1,0 +1,234 @@
+{
+  "technology": [
+    {
+      "id": 1,
+      "slug": "how-to-take-perfect-instagram-selfie",
+      "title": "How to Take the Perfect Instagram Selfie: Dos & Don'ts",
+      "excerpt": "Modern technology has become a total phenomenon for civilization, the defining force of a new social order in which efficiency is no longer an option but a necessity imposed on all human activity.",
+      "date": "01/10/2021",
+      "published": "Oct 1, 21",
+      "updated": "Apr 7, 22 8:03 am",
+      "image": "/images/news1.webp",
+      "photoCredit": "Matt Mullenweg",
+      "author": {
+        "name": "Ryan Sillers",
+        "role": "Senior Editor",
+        "avatar": "/images/author.webp"
+      },
+      "highlight": "Technology is best when it brings people together.",
+      "quote": "Good design is making something intelligible and memorable. Great design is making something memorable and meaningful.",
+      "quoteAuthor": "Dieter Rams",
+      "tags": ["Design", "Engineering", "Innovation"],
+      "sources": ["rubynews.com", "timenews.com"],
+      "via": ["ThemeRuby", "MarsNews"],
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Good web design has visual weight, is optimized for various devices, and has content that is prioritized for the medium. The most important elements of a web page should have more visual weight to \"naturally attract\" a visitor's attention."
+        },
+        {
+          "type": "paragraph",
+          "text": "Optimization for various types of devices and resolutions plays a fundamental role in modern website design. Web page layouts should be genuinely responsive and not rely on any fixed-size elements. Web designers using fluid grids and flexible images will guarantee that a web page will render well on a variety of devices, windows, and screen sizes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Most users search for something interesting (or useful) and clickable; as soon as some promising candidates are found, users click. If the new page doesn't meet users' expectations, the back button is clicked and the search process is continued."
+        },
+        {
+          "type": "heading",
+          "text": "Why Lighting Matters More Than You Think"
+        },
+        {
+          "type": "paragraph",
+          "text": "Natural light is still the single best tool for a great selfie. Shooting near a window or just after sunrise gives soft, even light that avoids harsh shadows. Avoid direct overhead sun, which creates unflattering shadows under the eyes and nose."
+        },
+        {
+          "type": "heading",
+          "text": "Choosing the Right Angle"
+        },
+        {
+          "type": "paragraph",
+          "text": "Holding the camera slightly above eye level is a simple trick that instantly makes a selfie more flattering. It elongates the neck and reduces the appearance of a double chin, while also keeping the background in frame for extra context."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What's the best time of day to take a selfie?",
+          "answer": "Early morning or late afternoon — often called the 'golden hour' — gives soft, warm, diffused light that's flattering on skin tones and avoids harsh shadows."
+        },
+        {
+          "question": "Do I need a ring light for good selfies?",
+          "answer": "Not necessarily. Natural window light works just as well for most shots. A ring light helps mainly in low-light indoor settings or for consistent lighting on video calls."
+        },
+        {
+          "question": "How do I avoid a double chin in photos?",
+          "answer": "Hold the camera slightly above eye level and tilt your chin down and slightly forward. This elongates the neck and reduces the appearance of a double chin."
+        },
+        {
+          "question": "Should I edit my selfies before posting?",
+          "answer": "Light touch-ups like exposure and contrast adjustments are common, but over-editing can look unnatural. Aim for edits that enhance rather than completely change your appearance."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "cheapest-electric-vehicles-you-can-buy",
+      "title": "Here Are the 4 Cheapest Electric Vehicles You Can Buy",
+      "excerpt": "Electric vehicles are no longer a luxury purchase. Here's a look at the most affordable options currently on the market for budget-conscious buyers.",
+      "date": "31/08/2021",
+      "published": "Aug 31, 21",
+      "updated": "Aug 31, 21",
+      "image": "/images/news2.webp",
+      "photoCredit": "Ryan Sillers",
+      "author": {
+        "name": "Ryan Sillers",
+        "role": "Senior Editor",
+        "avatar": "/images/author.webp"
+      },
+      "highlight": "Affordable EVs are finally catching up to demand.",
+      "quote": "The future of transportation is electric, and it's arriving faster than most people expect.",
+      "quoteAuthor": "Elon Musk",
+      "tags": ["EV", "Automotive", "Green Tech"],
+      "sources": ["rubynews.com"],
+      "via": ["MarsNews"],
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Electric vehicle prices have fallen steadily over the past few years as battery costs drop and competition increases among manufacturers."
+        },
+        {
+          "type": "heading",
+          "text": "What to Expect at This Price Point"
+        },
+        {
+          "type": "paragraph",
+          "text": "Budget EVs typically trade off range and premium features, but for city driving and short commutes they remain a practical, low-cost option."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Are cheap EVs reliable?",
+          "answer": "Most budget EVs use proven battery and motor technology, so reliability is generally comparable to pricier models, though range and charging speed may be lower."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "apple-imac-m1-review",
+      "title": "Apple iMac M1 Review: the All-In-One for Almost Everyone",
+      "excerpt": "Apple's redesigned iMac brings the M1 chip to the desktop lineup, offering strong performance in a slim, colorful new body.",
+      "date": "06/09/2021",
+      "published": "Sep 6, 21",
+      "updated": "Sep 6, 21",
+      "image": "/images/news2.webp",
+      "photoCredit": "Apple Inc.",
+      "author": {
+        "name": "Ryan Sillers",
+        "role": "Senior Editor",
+        "avatar": "/images/author.webp"
+      },
+      "highlight": "A desktop redesign eight years in the making.",
+      "quote": "Simplicity is the ultimate sophistication.",
+      "quoteAuthor": "Leonardo da Vinci",
+      "tags": ["Apple", "Hardware", "Review"],
+      "sources": ["timenews.com"],
+      "via": ["ThemeRuby"],
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The new iMac's thin profile is made possible by the efficiency of Apple's M1 chip, which generates far less heat than previous Intel-based models."
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "id": 4,
+      "slug": "google-tensor-chips-next-pixel",
+      "title": "Google's Self-Designed Tensor Chips will Power Its Next",
+      "excerpt": "Google is moving away from off-the-shelf silicon, opting to design its own Tensor chip for upcoming Pixel devices.",
+      "date": "06/09/2021",
+      "published": "Sep 6, 21",
+      "updated": "Sep 6, 21",
+      "image": "/images/news1.webp",
+      "photoCredit": "Google",
+      "author": {
+        "name": "Ryan Sillers",
+        "role": "Senior Editor",
+        "avatar": "/images/author.webp"
+      },
+      "highlight": "Custom silicon lets Google fine-tune AI performance on-device.",
+      "quote": "Hardware and software need to be designed together to unlock real performance gains.",
+      "quoteAuthor": "Sundar Pichai",
+      "tags": ["Google", "Chips", "AI"],
+      "sources": ["rubynews.com", "timenews.com"],
+      "via": ["MarsNews"],
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Custom silicon allows Google to prioritize on-device machine learning tasks, improving camera processing and voice recognition speed."
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "id": 5,
+      "slug": "google-must-allow-developers-other-payment-systems",
+      "title": "Google Must Allow Developers to Use Other Payment Systems",
+      "excerpt": "A regulatory ruling requires Google to open up its app store billing system to third-party payment processors.",
+      "date": "06/08/2021",
+      "published": "Aug 6, 21",
+      "updated": "Aug 6, 21",
+      "image": "/images/news2.webp",
+      "photoCredit": "Google",
+      "author": {
+        "name": "Ryan Sillers",
+        "role": "Senior Editor",
+        "avatar": "/images/author.webp"
+      },
+      "highlight": "Regulators are reshaping how app stores handle payments.",
+      "quote": "Competition drives innovation; monopolies stifle it.",
+      "quoteAuthor": "Tim Wu",
+      "tags": ["Regulation", "Google", "App Store"],
+      "sources": ["timenews.com"],
+      "via": ["ThemeRuby"],
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The decision could reduce the commission developers pay on in-app purchases, potentially lowering prices for consumers."
+        }
+      ],
+      "faqs": []
+    }
+  ],
+  "business": [
+    {
+      "id": 6,
+      "slug": "key-trends-global-equity-markets",
+      "title": "Key Trends Developing in Global Equity Markets",
+      "excerpt": "Analysts point to several emerging patterns shaping equity markets heading into the next quarter.",
+      "date": "29/05/2026",
+      "published": "May 29, 26",
+      "updated": "May 29, 26",
+      "image": "/images/news1.webp",
+      "photoCredit": "Reuters",
+      "author": {
+        "name": "Ryan Sillers",
+        "role": "Senior Editor",
+        "avatar": "/images/author.webp"
+      },
+      "highlight": "Markets are adjusting to a shifting rate environment.",
+      "quote": "Markets can remain irrational longer than you can remain solvent.",
+      "quoteAuthor": "John Maynard Keynes",
+      "tags": ["Markets", "Economy"],
+      "sources": ["timenews.com"],
+      "via": ["MarsNews"],
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Investors are watching central bank policy closely as inflation data continues to influence rate expectations."
+        }
+      ],
+      "faqs": []
+    }
+  ]
+}

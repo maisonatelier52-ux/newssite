@@ -1,19 +1,36 @@
 import Link from "next/link";
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaPinterestP, FaXTwitter, } from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaPinterestP, FaXTwitter } from "react-icons/fa6";
+
+// ⚠️ Adjust this path to match where Footer.jsx actually lives relative to /public/data/articles.json
+import articleData from "../public/data/article.json";
 
 export default function Footer() {
-  const categories = ["ES Money", "U.K News", "The Escapist", "Insider", "Science", "Technology", "LifeStyle", "Marketing",];
+  // ✅ Categories pulled from articles.json keys, same pattern as the reference project
+  const categories = Object.keys(articleData).map((key) => ({
+    label: key.replace(/-/g, " "),
+    href: `/${key}`,
+  }));
 
-  const quickLinks = ["My Bookmark", "Interests", "Contact Us", "Blog Index"];
+  const quickLinks = [
+    { label: "About", href: "/about" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms and Conditions", href: "/terms-and-condition" },
+    { label: "Contact US", href: "/contact" },
+  ];
 
-  const topCategories = ["The Escapist", "U.K News", "Entertainment", "ES Money",];
+  const topCategories = [
+    { label: "The Escapist", href: "/the-escapist" },
+    { label: "Business", href: "/business" },
+    { label: "Entertainment", href: "/entertainment" },
+    { label: "ES Money", href: "/es-money" },
+  ];
 
   const socialIcons = [
-    { Icon: FaFacebookF, label: "Facebook" },
-    { Icon: FaXTwitter, label: "Twitter" },
-    { Icon: FaInstagram, label: "Instagram" },
-    { Icon: FaPinterestP, label: "Pinterest" },
-    { Icon: FaLinkedinIn, label: "LinkedIn" },
+    { Icon: FaFacebookF, label: "Facebook", href: "https://facebook.com" },
+    { Icon: FaXTwitter, label: "Twitter", href: "https://x.com" },
+    { Icon: FaInstagram, label: "Instagram", href: "https://instagram.com" },
+    { Icon: FaPinterestP, label: "Pinterest", href: "https://pinterest.com" },
+    { Icon: FaLinkedinIn, label: "LinkedIn", href: "https://linkedin.com" },
   ];
 
   return (
@@ -31,8 +48,13 @@ export default function Footer() {
             {/* CATEGORY LINKS */}
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
               {categories.map((cat) => (
-                <Link key={cat} href="#" className="text-gray-900 hover:text-pink-600 transition-colors">
-                  {cat}
+                <Link
+                  key={cat.href}
+                  href={cat.href}
+                  title={`View ${cat.label} news`}
+                  className="text-gray-900 hover:text-pink-600 transition-colors capitalize"
+                >
+                  {cat.label}
                 </Link>
               ))}
             </div>
@@ -47,12 +69,20 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* ABOUT */}
         <div>
-          <h3 className="text-[17px] font-bold mb-5 text-gray-900">About US</h3>
+          <h3 className="text-[20px] font-bold mb-5 text-gray-900">About US</h3>
           <p className="text-[15px] leading-7 text-gray-800">We influence 20 million users and is the number one business and technology news network on the planet.</p>
 
           <div className="flex items-center gap-4 mt-6">
-            {socialIcons.map(({ Icon, label }) => (
-              <Link key={label} href="#" aria-label={label} className="text-gray-900 hover:text-pink-600 transition-colors">
+            {socialIcons.map(({ Icon, label, href }) => (
+              <Link
+                key={label}
+                href={href}
+                aria-label={label}
+                title={`Follow us on ${label}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-900 hover:text-pink-600 transition-colors"
+              >
                 <Icon size={18} />
               </Link>
             ))}
@@ -61,12 +91,12 @@ export default function Footer() {
 
         {/* QUICK LINK */}
         <div>
-          <h3 className="text-[17px] font-bold mb-5 text-gray-900">Quick Link</h3>
+          <h3 className="text-[20px] font-bold mb-5 text-gray-900">Quick Link</h3>
           <ul className="space-y-3 text-[15px] font-semibold">
             {quickLinks.map((link) => (
-              <li key={link}>
-                <Link href="#" className="text-gray-900 hover:text-pink-600 transition-colors">
-                  {link}
+              <li key={link.href}>
+                <Link href={link.href} title={link.label} className="text-gray-900 hover:text-pink-600 transition-colors">
+                  {link.label}
                 </Link>
               </li>
             ))}
@@ -75,12 +105,12 @@ export default function Footer() {
 
         {/* TOP CATEGORIES */}
         <div>
-          <h3 className="text-[17px] font-bold mb-5 text-gray-900">Top Categories</h3>
+          <h3 className="text-[20px] font-bold mb-5 text-gray-900">Top Categories</h3>
           <ul className="space-y-3 text-[15px] font-semibold">
             {topCategories.map((cat) => (
-              <li key={cat}>
-                <Link href="#" className="text-gray-900 hover:text-pink-600 transition-colors">
-                  {cat}
+              <li key={cat.href}>
+                <Link href={cat.href} title={`${cat.label} News`} className="text-gray-900 hover:text-pink-600 transition-colors">
+                  {cat.label}
                 </Link>
               </li>
             ))}
@@ -89,7 +119,7 @@ export default function Footer() {
 
         {/* SUBSCRIBE */}
         <div>
-          <h3 className="text-[17px] font-bold mb-5 text-gray-900">Subscribe US</h3>
+          <h3 className="text-[20px] font-bold mb-5 text-gray-900">Subscribe US</h3>
           <p className="text-[15px] leading-7 mb-5 text-gray-800">Subscribe to our newsletter to get our newest articles instantly!</p>
 
           <form className="w-full flex flex-col gap-3">

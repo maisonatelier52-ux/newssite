@@ -9,11 +9,9 @@ import {
   Printer,
   Mail,
   MoreHorizontal,
-  ChevronLeft,
-  ChevronRight,
-  MessageSquare,
   Tag,
   Link2,
+  ChevronDown,
 } from "lucide-react";
 import {
   FaFacebookF,
@@ -22,48 +20,125 @@ import {
   FaTelegram,
 } from "react-icons/fa6";
 
+// ── JSON data ─────────────────────────────────────────────────────────────
+// Adjust this path to wherever articles.json actually lives in your project,
+// e.g. "@/public/data/articles.json" or "../../../public/data/articles.json"
+import articleData from "../../../public/data/article.json";
+
+// ── Helpers ───────────────────────────────────────────────────────────────
+
+const parseDate = (dateStr) => {
+  // expects "DD/MM/YYYY"
+  const [day, month, year] = dateStr.split("/");
+  return new Date(year, month - 1, day);
+};
+
+// Pull one article at a time from other categories (round-robin), same
+// approach as the reference project, so "related"/"popular" content stays
+// varied instead of just dumping the newest category first.
+const getLatestFromOtherCategories = (currentCategory, count = 15) => {
+  const otherCats = Object.keys(articleData).filter(
+    (cat) => cat.toLowerCase() !== currentCategory.toLowerCase()
+  );
+  const buckets = {};
+  otherCats.forEach((cat) => {
+    buckets[cat] = [...(articleData[cat] || [])].sort(
+      (a, b) => parseDate(b.date) - parseDate(a.date)
+    );
+  });
+  const result = [];
+  const pointers = {};
+  otherCats.forEach((cat) => (pointers[cat] = 0));
+  while (result.length < count) {
+    let added = false;
+    for (const cat of otherCats) {
+      if (result.length >= count) break;
+      const idx = pointers[cat];
+      if (buckets[cat][idx]) {
+        result.push({ ...buckets[cat][idx], categoryKey: cat });
+        pointers[cat]++;
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return result.sort((a, b) => parseDate(b.date) - parseDate(a.date));
+};
+
 export default function ArticlePage({ params }) {
   const { category, slug } = use(params);
-  const [activePage, setActivePage] = useState(1);
   const [email, setEmail] = useState("");
-  const [comment, setComment] = useState("");
+  const [openFaq, setOpenFaq] = useState(null);
 
-  // ---------- Dummy data (replace with real fetch using category/slug) ----------
-  const article = {
-    breadcrumb: ["Standard News", "Blog", "Technology"],
-    category: "TECHNOLOGY",
-    title: "How to Take the Perfect Instagram Selfie: Dos & Don'ts",
-    excerpt:
-      "Modern technology has become a total phenomenon for civilization, the defining force of a new social order in which efficiency is no longer an option but a necessity imposed on all human activity.",
-    image: "/images/news1.webp",
-    photoCredit: "Matt Mullenweg",
-    author: {
-      name: "Ryan Sillers",
-      role: "Senior Editor",
-      avatar: "/images/author.webp",
-    },
-    published: "Oct 1, 21",
-    updated: "Apr 7, 22 8:03 am",
-    highlight: "Technology is best when it brings people together.",
-    sectionNumber: "1",
-    sectionTitle: "Good design is making something intelligible and memorable",
-    quote:
-      "Good design is making something intelligible and memorable. Great design is making something memorable and meaningful.",
-    quoteAuthor: "Dieter Rams",
-    tags: ["Design", "Engineering", "Innovation"],
-    sources: ["rubynews.com", "timenews.com"],
-    via: ["ThemeRuby", "MarsNews"],
+  const toggleFaq = (index) => {
+    setOpenFaq(openFaq === index ? null : index);
   };
 
-  const furtherReading = [
-    "Here Are the 4 Cheapest Electric Vehicles You Can Buy",
-    "Corsair HS80 RGB Wireless Gaming Headset Review",
-    "Protect Your Phone while Protecting Yourself Against Excessive Blue Light",
-    "Master MG300 Wireless Gaming Headset Review",
-    "Can We Recreate Dinosaurs from Their DNA?",
-  ];
+  // ---------- Look up the article from JSON instead of dummy data ----------
+  const categoryKey = category?.toLowerCase();
+  const categoryPosts = articleData[categoryKey] || [];
+  const found = categoryPosts.find((item) => item.slug === slug);
 
-  const quickLinks = ["My Bookmark", "Interests", "Contact Us", "Blog Index"];
+  if (!found) {
+    return (
+      <main className="w-full bg-white py-24 text-center">
+        <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          Article not found
+        </h1>
+        <p className="text-gray-500 mb-6">
+          The article you&apos;re looking for doesn&apos;t exist.
+        </p>
+        <Link href="/" className="text-pink-600 font-semibold hover:underline">
+          Back to Home
+        </Link>
+      </main>
+    );
+  }
+
+  // Map the JSON shape onto the same "article" object your JSX already expects
+  const article = {
+    breadcrumb: ["Standard News", "Blog", categoryKey],
+    category: (categoryKey || "").toUpperCase(),
+    title: found.title,
+    excerpt: found.excerpt,
+    image: found.image,
+    photoCredit: found.photoCredit,
+    author: found.author,
+    published: found.published,
+    updated: found.updated,
+    highlight: found.highlight,
+    quote: found.quote,
+    quoteAuthor: found.quoteAuthor,
+    tags: found.tags || [],
+    sources: found.sources || [],
+    via: found.via || [],
+  };
+
+  // "content" from JSON replaces the old hardcoded extraSections/paragraphs.
+  // heading -> h2 block, paragraph -> normal paragraph, matching your old
+  // extraSections shape ({ heading, paragraph }) as closely as possible so
+  // your JSX below barely has to change.
+  const contentBlocks = found.content || [];
+  const extraSections = [];
+  for (let i = 0; i < contentBlocks.length; i++) {
+    const block = contentBlocks[i];
+    if (block.type === "heading") {
+      const next = contentBlocks[i + 1];
+      extraSections.push({
+        heading: block.text,
+        paragraph: next && next.type === "paragraph" ? next.text : "",
+      });
+      if (next && next.type === "paragraph") i++;
+    }
+  }
+  // Intro paragraphs are any leading paragraph blocks before the first heading
+  const introParagraphs = [];
+  for (const block of contentBlocks) {
+    if (block.type === "heading") break;
+    if (block.type === "paragraph") introParagraphs.push(block.text);
+  }
+
+  const faqs = found.faqs || [];
 
   const followUs = [
     {
@@ -87,63 +162,39 @@ export default function ArticlePage({ params }) {
     },
   ];
 
-  const popularMain = {
-    image: "/images/news2.webp",
-    category: "TECHNOLOGY",
-    title: "Here Are the 4 Cheapest Electric Vehicles You Can Buy",
-    author: "Ryan Sillers",
-    date: "Aug 31, 21",
-  };
+  // ---------- Derive Popular News + Related Posts from JSON ----------
+  const pool = getLatestFromOtherCategories(categoryKey, 15);
 
-  const popularList = [
-    {
-      id: 1,
-      title: "The States Braces for Protests Over New COVID Rules",
-      badge: "MEMBER ONLY",
-    },
-    { id: 2, title: "9 Awesome Destinations for Solo Female Travelers" },
-    { id: 3, title: "The Best Islands for Beaches, From Aruba to the Baltics" },
-    { id: 4, title: "Sony WF-10XM4: Headphones Are Our Absolute Favorite" },
-  ];
+  const popularMain = pool[0]
+    ? {
+        image: pool[0].image,
+        category: (pool[0].categoryKey || "").toUpperCase(),
+        title: pool[0].title,
+        author: pool[0].author?.name || "Staff Writer",
+        date: pool[0].published,
+      }
+    : null;
 
-  const relatedPosts = [
-    {
-      id: 1,
-      image: "/images/news1.webp",
-      category: "U.K NEWS",
-      title: "Key Trends Developing in Global Equity Markets",
-      date: "Aug 29, 21",
-    },
-    {
-      id: 2,
-      image: "/images/news2.webp",
-      category: "TECHNOLOGY",
-      title: "Apple iMac M1 Review: the All-In-One for Almost Everyone",
-      date: "Sep 6, 21",
-    },
-    {
-      id: 3,
-      image: "/images/news1.webp",
-      category: "TECHNOLOGY",
-      title: "Google's Self-Designed Tensor Chips will Power Its Next",
-      date: "Sep 6, 21",
-    },
-    {
-      id: 4,
-      image: "/images/news2.webp",
-      category: "TECHNOLOGY",
-      title: "Google Must Allow Developers to Use Other Payment Systems",
-      date: "Aug 6, 21",
-    },
-  ];
+  const popularList = pool.slice(1, 5).map((p, idx) => ({
+    id: idx,
+    title: p.title,
+    href: `/${p.categoryKey}/${p.slug}`,
+  }));
 
-  const totalPages = 5;
-
-  const handleCommentSubmit = (e) => {
-    e.preventDefault();
-    console.log("Comment submitted:", comment);
-    setComment("");
-  };
+  // Related posts: prefer other articles in the SAME category first, then
+  // fall back to the cross-category pool so the grid is always filled.
+  const sameCategoryOthers = categoryPosts
+    .filter((p) => p.slug !== slug)
+    .map((p) => ({ ...p, categoryKey }));
+  const relatedSource = [...sameCategoryOthers, ...pool].slice(0, 4);
+  const relatedPosts = relatedSource.map((p, idx) => ({
+    id: idx,
+    image: p.image,
+    category: (p.categoryKey || "").toUpperCase(),
+    title: p.title,
+    date: p.published,
+    href: `/${p.categoryKey}/${p.slug}`,
+  }));
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -255,48 +306,22 @@ export default function ArticlePage({ params }) {
 
           {/* ARTICLE CONTENT */}
           <div className="lg:col-span-7">
-            {/* SECTION HEADER */}
-            <div className="flex items-center justify-between bg-gray-50 px-4 py-3 rounded mb-6">
-              <div className="flex items-center gap-3">
-                <span className="bg-pink-600 text-white text-[11px] font-bold px-3 py-1 uppercase">Section</span>
-                <p className="text-[14px] font-bold text-gray-900">
-                  {article.sectionNumber} - {article.sectionTitle}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button className="w-7 h-7 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-200">
-                  <ChevronLeft size={14} />
-                </button>
-                <button className="w-7 h-7 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-200">
-                  <ChevronRight size={14} />
-                </button>
-              </div>
-            </div>
+            {/* PARAGRAPH WITH DROP CAP (first intro paragraph from JSON) */}
+            {introParagraphs[0] && (
+              <p className="text-[15px] leading-8 text-gray-700 mb-6">
+                <span className="float-left text-[60px] font-bold leading-[50px] pr-2 text-gray-900">
+                  {introParagraphs[0].charAt(0)}
+                </span>
+                {introParagraphs[0].slice(1)}
+              </p>
+            )}
 
-            {/* PARAGRAPH WITH DROP CAP */}
-            <p className="text-[15px] leading-8 text-gray-700 mb-6">
-              <span className="float-left text-[60px] font-bold leading-[50px] pr-2 text-gray-900">G</span>
-              ood web design has visual weight, is{" "}
-              <a href="#" className="text-pink-600 underline font-semibold">optimized for various devices</a>
-              , and has content that is prioritized for the medium. The most
-              important elements of a web page should have more visual weight to{" "}
-              <span className="font-bold">"naturally attract"</span> a visitor's attention.
-            </p>
-
-            <p className="text-[15px] leading-8 text-gray-700 mb-8">
-              Optimization for various types of devices and resolutions plays a
-              fundamental role in modern website design. Web page layouts should
-              be{" "}
-              <a href="#" className="text-pink-600 underline font-semibold">
-                genuinely responsive
-              </a>{" "}
-              and not rely on any fixed-size elements. Web designers using{" "}
-              <a href="#" className="text-pink-600 underline font-semibold">
-                fluid grids
-              </a>{" "}
-              and flexible images will guarantee that a web page will render
-              well on a variety of devices, windows, and screen sizes.
-            </p>
+            {/* Remaining intro paragraphs */}
+            {introParagraphs.slice(1).map((text, idx) => (
+              <p key={idx} className="text-[15px] leading-8 text-gray-700 mb-8">
+                {text}
+              </p>
+            ))}
 
             {/* BLOCKQUOTE */}
             <div className="text-center py-8">
@@ -312,67 +337,17 @@ export default function ArticlePage({ params }) {
               </p>
             </div>
 
-            <p className="text-[15px] leading-8 text-gray-700 mb-8">
-              Most users search for something interesting (or useful) and
-              clickable; as soon as some promising candidates are found, users
-              click.{" "}
-              <span className="font-bold text-gray-900">
-                If the new page doesn't meet users' expectations,
-              </span>{" "}
-              the back button is clicked and the search process is continued.
-            </p>
-
-            {/* PAGINATION */}
-            <div className="flex items-center justify-between flex-wrap gap-3 mb-10">
-              <div className="flex items-center gap-2">
-                {[...Array(totalPages)].map((_, i) => {
-                  const pageNum = i + 1;
-                  return (
-                    <button
-                      key={pageNum}
-                      onClick={() => setActivePage(pageNum)}
-                      className={`w-8 h-8 text-[13px] font-bold rounded ${
-                        activePage === pageNum
-                          ? "bg-pink-600 text-white"
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                      }`}
-                    >
-                      {pageNum}
-                    </button>
-                  );
-                })}
+            {/* EXTRA CONTENT SECTIONS (heading + paragraph pairs from JSON) */}
+            {extraSections.map((section, idx) => (
+              <div key={idx} className="mb-8">
+                <h2 className="text-[20px] font-bold text-gray-900 mb-3">
+                  {section.heading}
+                </h2>
+                <p className="text-[15px] leading-8 text-gray-700">
+                  {section.paragraph}
+                </p>
               </div>
-              <button className="flex items-center gap-2 text-[13px] font-bold text-gray-800 hover:text-pink-600">
-                Next Page
-                <ChevronRight size={14} />
-              </button>
-            </div>
-
-            {/* FURTHER READING */}
-            <ul className="space-y-3 mb-8">
-              {furtherReading.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span className="text-pink-600 font-bold mt-[2px]">+</span>
-                  <Link href="#" className="text-[14px] font-bold text-gray-900 hover:text-pink-600 transition-colors">
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            {/* QUICK LINK */}
-            <div className="mb-8">
-              <h3 className="text-[15px] font-bold text-gray-900 mb-3">Quick Link</h3>
-              <ul className="space-y-2">
-                {quickLinks.map((link) => (
-                  <li key={link}>
-                    <Link href="#" className="text-[14px] font-semibold text-gray-800 hover:text-pink-600 transition-colors">
-                      {link}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            ))}
 
             <div className="border-t border-gray-200 mb-6" />
 
@@ -397,8 +372,58 @@ export default function ArticlePage({ params }) {
               </p>
             </div>
 
+            {/* FAQ SECTION */}
+            {faqs.length > 0 && (
+              <div className="mb-10">
+                <h2 className="text-[20px] font-bold text-gray-900 mb-5">
+                  Frequently Asked Questions
+                </h2>
+
+                <div className="space-y-3">
+                  {faqs.map((faq, idx) => {
+                    const isOpen = openFaq === idx;
+                    return (
+                      <div
+                        key={idx}
+                        className="border border-gray-200 rounded overflow-hidden"
+                      >
+                        <button
+                          onClick={() => toggleFaq(idx)}
+                          className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left bg-gray-50 hover:bg-gray-100 transition-colors"
+                        >
+                          <span className="text-[15px] font-bold text-gray-900">
+                            {faq.question}
+                          </span>
+                          <ChevronDown
+                            size={18}
+                            className={`flex-shrink-0 text-gray-600 transition-transform duration-200 ${
+                              isOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+
+                        <div
+                          className={`grid transition-all duration-300 ease-in-out ${
+                            isOpen
+                              ? "grid-rows-[1fr] opacity-100"
+                              : "grid-rows-[0fr] opacity-0"
+                          }`}
+                        >
+                          <div className="overflow-hidden">
+                            <p className="px-5 py-4 text-[14px] leading-7 text-gray-600 border-t border-gray-200">
+                              {faq.answer}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* SHARE THIS ARTICLE */}
-            <div className="flex items-center flex-wrap gap-3 mb-10">
+            <div className="flex items-center flex-wrap gap-3">
               <p className="flex items-center gap-2 text-[14px] font-bold text-gray-900">
                 <Share2 size={16} />
                 Share This Article
@@ -417,43 +442,6 @@ export default function ArticlePage({ params }) {
                   <Printer size={14} />
                 </button>
               </div>
-            </div>
-
-            {/* LEAVE A COMMENT */}
-            <div>
-              <h3 className="flex items-center gap-2 text-[18px] font-bold text-gray-900 mb-2">
-                <MessageSquare size={18} />
-                Leave a Comment
-              </h3>
-              <p className="text-[13px] text-gray-500 italic mb-4">
-                Your email address will not be published. Required fields are
-                marked *
-              </p>
-
-              <form onSubmit={handleCommentSubmit}>
-                <textarea
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  placeholder="Leave a Comment"
-                  rows={6}
-                  className="w-full bg-gray-100 p-4 text-sm outline-none resize-none mb-4"
-                />
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                  <input type="text" placeholder="Your name" className="h-[46px] bg-gray-100 px-4 text-sm outline-none"/>
-                  <input type="email" placeholder="Your email" className="h-[46px] bg-gray-100 px-4 text-sm outline-none"/>
-                  <input type="text" placeholder="Your website" className="h-[46px] bg-gray-100 px-4 text-sm outline-none"/>
-                </div>
-
-                <label className="flex items-center gap-2 text-[13px] text-gray-600 mb-5">
-                  <input type="checkbox" />
-                  Save my name, email, and website in this browser for the next time I comment.
-                </label>
-
-                <button type="submit" className="bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold px-6 py-3 transition-colors">
-                  Post Comment
-                </button>
-              </form>
             </div>
           </div>
 
@@ -499,42 +487,39 @@ export default function ArticlePage({ params }) {
             </div>
 
             {/* POPULAR NEWS */}
-            <div>
-              <h3 className="text-[18px] font-bold text-gray-900 mb-4">Popular News</h3>
+            {popularMain && (
+              <div>
+                <h3 className="text-[18px] font-bold text-gray-900 mb-4">Popular News</h3>
 
-              <Link href="#" className="block group mb-4">
-                <div className="relative w-full h-[180px] mb-3">
-                  <Image src={popularMain.image} alt={popularMain.title} fill className="object-cover rounded"/>
-                  <span className="absolute bottom-2 left-2 bg-teal-600 text-white text-[10px] font-bold px-2 py-1 uppercase">
-                    {popularMain.category}
-                  </span>
-                </div>
-                <h4 className="text-[15px] font-bold text-gray-900 group-hover:text-pink-600 transition-colors mb-2">
-                  {popularMain.title}
-                </h4>
-                <p className="text-[12px] text-gray-500">
-                  {popularMain.author} · {popularMain.date}
-                </p>
-              </Link>
+                <Link href="#" className="block group mb-4">
+                  <div className="relative w-full h-[180px] mb-3">
+                    <Image src={popularMain.image} alt={popularMain.title} fill className="object-cover rounded"/>
+                    <span className="absolute bottom-2 left-2 bg-teal-600 text-white text-[10px] font-bold px-2 py-1 uppercase">
+                      {popularMain.category}
+                    </span>
+                  </div>
+                  <h4 className="text-[15px] font-bold text-gray-900 group-hover:text-pink-600 transition-colors mb-2">
+                    {popularMain.title}
+                  </h4>
+                  <p className="text-[12px] text-gray-500">
+                    {popularMain.author} · {popularMain.date}
+                  </p>
+                </Link>
 
-              <ul className="space-y-3 border-t border-gray-200 pt-4">
-                {popularList.map((item) => (
-                  <li key={item.id} className="flex items-start gap-2">
-                    <span className="text-pink-600 font-bold mt-[2px]">+</span>
-                    <p className="text-[13px] leading-5">
-                      {item.badge && (
-                        <span className="inline-block bg-pink-600 text-white text-[9px] font-bold px-2 py-[2px] uppercase mr-2 align-middle">
-                          {item.badge}
-                        </span>
-                      )}
-                      <Link href="#" className="font-bold text-gray-900 hover:text-pink-600 transition-colors">
-                        {item.title}
-                      </Link>
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <ul className="space-y-3 border-t border-gray-200 pt-4">
+                  {popularList.map((item) => (
+                    <li key={item.id} className="flex items-start gap-2">
+                      <span className="text-pink-600 font-bold mt-[2px]">+</span>
+                      <p className="text-[13px] leading-5">
+                        <Link href={item.href} className="font-bold text-gray-900 hover:text-pink-600 transition-colors">
+                          {item.title}
+                        </Link>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* ADVERTISEMENT */}
             <div>
@@ -556,7 +541,7 @@ export default function ArticlePage({ params }) {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
           {relatedPosts.map((post) => (
-            <Link key={post.id} href="#" className="group">
+            <Link key={post.id} href={post.href} className="group">
               <div className="relative w-full h-[180px] mb-3">
                 <Image src={post.image} alt={post.title} fill className="object-cover rounded"/>
                 <span className="absolute bottom-2 left-2 bg-teal-600 text-white text-[10px] font-bold px-2 py-1 uppercase">

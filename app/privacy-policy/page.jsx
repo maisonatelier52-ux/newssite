@@ -51,7 +51,7 @@ return(
 </div>
 
 <div>
-<h2 className="text-2xl font-bold text-blackmb-3">Data Security</h2>
+<h2 className="text-2xl font-bold text-black mb-3">Data Security</h2>
 <p>We take reasonable security measures to protect user information from unauthorized access, alteration, disclosure, or destruction.</p>
 </div>
 
